@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BelanjaYuk — Direktori UMKM & Kasir Digital Lokal</title>
+  <style>
+    :root {
+      --hijau: #2E7D32;
+      --hijau-muda: #E8F5E9;
+      --oranye: #FF6D00;
+      --teks: #1F2937;
+      --abu: #6B7280;
+      --latar: #F9FAFB;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background-color: var(--latar);
+      color: var(--teks);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1B5E20, var(--hijau));
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    header h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+    header p {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+      color: #E5E7EB;
+    }
+    .btn-utama {
+      display: inline-block;
+      background-color: var(--oranye);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(255, 109, 0, 0.35);
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .section-title h2 {
+      font-size: 1.75rem;
+      color: var(--hijau);
+      margin-bottom: 8px;
+    }
+    .section-title p {
+      color: var(--abu);
+      font-size: 0.95rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--teks);
+    }
+    .card p {
+      font-size: 0.92rem;
+      color: var(--abu);
+    }
+    .tag-paket {
+      display: inline-block;
+      background: var(--hijau-muda);
+      color: var(--hijau);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .harga {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--oranye);
+      margin: 8px 0 14px;
+    }
+    ul.fitur-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+    ul.fitur-list li {
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+    }
+    ul.fitur-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--hijau);
+      font-weight: bold;
+    }
+    .info-box {
+      background: var(--hijau-muda);
+      border-left: 4px solid var(--hijau);
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 24px;
+      font-size: 0.93rem;
+    }
+    footer {
+      background: #111827;
+      color: #D1D5DB;
+      padding: 36px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: #93C5FD;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Platform Direktori UMKM & Kasir Digital Lokal</div>
+    <h1>BelanjaYuk</h1>
+    <p>
+      Semua Dekat, Semua Ada. Aplikasi penghubung warga dengan warung sekitar, rumah makan, kafe, dan penyedia jasa lokal dilengkapi sistem kasir thermal 58mm berbasis Android.
+    </p>
+    <!-- Ganti href di bawah ini dengan link Google Drive APK Anda jika sudah siap -->
+    <a href="#paket-mitra" class="btn-utama">Lihat Layanan & Paket Mitra</a>
+  </header>
+
+  <section class="container">
+    <div class="section-title">
+      <h2>Tentang & Cara Kerja Aplikasi</h2>
+      <p>Ekosistem digital yang dirancang sederhana dan transparan bagi pelaku usaha lokal</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Katalog Warung & Jasa Terdekat</h3>
+        <p>
+          Pembeli dapat mencari warung sembako, kuliner, rumah makan, kafe, hingga jasa harian (servis, bengkel, penjahit) di sekitar lokasi mereka berdasarkan jarak GPS secara real-time.
+        </p>
+      </div>
+      <div class="card">
+        <h3>2. Pemesanan Langsung ke Pedagang</h3>
+        <p>
+          Pembeli memilih menu beserta variannya, menentukan metode COD (diantar) atau ambil sendiri, lalu rincian pesanan diteruskan langsung ke pedagang dan tercatat otomatis di riwayat transaksi.
+        </p>
+      </div>
+      <div class="card">
+        <h3>3. Kasir Mini & Cetak Struk 58mm</h3>
+        <p>
+          Mitra pedagang mendapatkan fitur kasir harian lengkap dengan kalkulator kembalian, pencatatan omzet otomatis, serta dukungan cetak struk langsung ke printer thermal Bluetooth 58mm.
+        </p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>Komitmen Halal & Syariah:</strong> Seluruh mitra usaha dan penyedia jasa yang terdaftar di BelanjaYuk wajib mematuhi pedoman produk dan layanan halal, jujur dalam takaran maupun harga, serta bebas dari transaksi yang dilarang syariat.
+    </div>
+  </section>
+
+  <section class="container" id="paket-mitra" style="padding-top: 10px;">
+    <div class="section-title">
+      <h2>Paket Layanan Mitra Usaha</h2>
+      <p>Biaya berlangganan aplikasi untuk peningkatan kapasitas katalog dan promosi banner</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag-paket">PAKET DASAR</span>
+        <h3>Mitra Gratis</h3>
+        <div class="harga">Rp 0 <span style="font-size: 0.85rem; color: var(--abu); font-weight: normal;">/ selamanya</span></div>
+        <ul class="fitur-list">
+          <li>1 slot produk atau jasa utama</li>
+          <li>Promosi sundul lapak gratis tiap 4 jam</li>
+          <li>Fitur Kasir Mini & cetak struk 58mm</li>
+          <li>Riwayat transaksi & rekap omzet harian</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag-paket">WARUNG & JASA</span>
+        <h3>Paket Reguler</h3>
+        <div class="harga">Rp 15.000 <span style="font-size: 0.85rem; color: var(--abu); font-weight: normal;">/ bulan</span></div>
+        <ul class="fitur-list">
+          <li>Hingga 5 slot produk atau layanan</li>
+          <li>4 kuota iklan banner di beranda utama</li>
+          <li>Promosi sundul lapak gratis tiap 4 jam</li>
+          <li>Kasir Mini, riwayat & cetak struk 58mm</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag-paket">RUMAH MAKAN & KAFE</span>
+        <h3>Paket Rumah Makan Pro</h3>
+        <div class="harga">Rp 35.000 <span style="font-size: 0.85rem; color: var(--abu); font-weight: normal;">/ bulan</span></div>
+        <ul class="fitur-list">
+          <li>Hingga 30 slot menu & varian lengkap</li>
+          <li>8 kuota iklan banner promosi utama</li>
+          <li>Tampilan pemesanan responsif mode Tablet</li>
+          <li>Kasir Mini, riwayat & cetak struk 58mm</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p style="font-weight: 700; color: #fff; font-size: 1rem; margin-bottom: 6px;">BelanjaYuk — Mitra Digital UMKM Lokal</p>
+    <p>Lokasi Operasional: Kabupaten Sumedang, Jawa Barat, Indonesia</p>
+    <p style="margin-top: 6px;">
+      Layanan Bantuan & Verifikasi Mitra: <a href="https://wa.me/6285159911950">+62 851-5991-1950 (WhatsApp)</a>
+    </p>
+    <p style="margin-top: 14px; font-size: 0.8rem; color: #9CA3AF;">
+      &copy; 2026 BelanjaYuk. Seluruh hak cipta dilindungi.
+    </p>
+  </footer>
+
+</body>
+</html>
