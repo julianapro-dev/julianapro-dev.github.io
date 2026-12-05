@@ -19,6 +19,9 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       background-color: var(--latar);
       color: var(--teks);
@@ -160,6 +163,63 @@
       font-size: 1rem;
       margin-bottom: 8px;
     }
+    /* Accordion Dokumen Hukum Lengkap */
+    .legal-docs {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    details.doc-box {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 18px 22px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+    details.doc-box summary {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--hijau);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.doc-box summary::-webkit-details-marker {
+      display: none;
+    }
+    details.doc-box summary::after {
+      content: "Baca Lengkap ▾";
+      font-size: 0.82rem;
+      background: var(--hijau-muda);
+      color: var(--hijau);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    details.doc-box[open] summary::after {
+      content: "Tutup ▴";
+    }
+    .doc-content {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #E5E7EB;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+    .doc-content h4 {
+      color: var(--teks);
+      font-size: 0.98rem;
+      margin: 16px 0 6px;
+    }
+    .doc-content ul {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+    .doc-content li {
+      margin-bottom: 6px;
+    }
     footer {
       background: #111827;
       color: #D1D5DB;
@@ -170,6 +230,14 @@
     footer a {
       color: #93C5FD;
       text-decoration: none;
+    }
+    .footer-links {
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .footer-links a {
+      margin: 0 10px;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -194,13 +262,13 @@
       <div class="card">
         <h3>1. Katalog Warung & Jasa Terdekat</h3>
         <p>
-          Pembeli dapat mencari warung sembako, kuliner, rumah makan, kafe, hingga jasa harian (servis, bengkel, penjahit) di sekitar lokasi mereka berdasarkan jarak GPS secara real-time.
+          Pembeli dapat mencari warung sembako, kuliner, rumah makan, kafe, hingga jasa harian (servis, bengkel, penjahit) di sekitar lokasi mereka berdasarkan jarak GPS secara langsung.
         </p>
       </div>
       <div class="card">
         <h3>2. Pemesanan Langsung ke Pedagang</h3>
         <p>
-          Pembeli memilih menu beserta variannya, menentukan metode COD (diantar) atau ambil sendiri, lalu rincian pesanan diteruskan langsung ke pedagang dan tercatat otomatis di riwayat transaksi.
+          Pembeli memilih menu beserta variannya, menentukan metode bayar di tempat (COD) atau ambil sendiri, lalu rincian pesanan diteruskan langsung ke pedagang dan tercatat di riwayat transaksi.
         </p>
       </div>
       <div class="card">
@@ -212,7 +280,7 @@
     </div>
 
     <div class="info-box">
-      <strong>Komitmen Halal & Syariah:</strong> Seluruh mitra usaha dan penyedia jasa yang terdaftar di BelanjaYuk wajib mematuhi pedoman produk dan layanan halal, jujur dalam takaran maupun harga, serta bebas dari transaksi yang dilarang syariat.
+      <strong>Komitmen Halal & Kejujuran Usaha:</strong> Seluruh mitra usaha dan penyedia jasa yang terdaftar di BelanjaYuk wajib mematuhi pedoman produk dan layanan halal, jujur dalam takaran maupun harga, serta bebas dari transaksi yang dilarang aturan.
     </div>
   </section>
 
@@ -264,39 +332,151 @@
   <section class="container" id="kebijakan" style="padding-top: 10px;">
     <div class="section-title">
       <h2>Ketentuan Layanan & Kebijakan Pengguna</h2>
-      <p>Informasi transparansi layanan digital dan sistem pembayaran resmi BelanjaYuk</p>
+      <p>Informasi transparansi layanan digital dan perlindungan data pengguna BelanjaYuk</p>
     </div>
 
     <div class="legal-grid">
       <div class="legal-card">
-        <h4>Syarat & Ketentuan Layanan</h4>
+        <h4>Peran Aplikasi & Transaksi COD</h4>
         <p>
-          Pembayaran digital melalui QRIS dan Virtual Account di aplikasi BelanjaYuk digunakan secara resmi untuk aktivasi paket berlangganan mitra usaha (Paket Reguler & Paket Rumah Makan Pro). Aktivasi kuota slot katalog dan banner diproses otomatis setelah pembayaran terkonfirmasi oleh sistem payment gateway.
+          BelanjaYuk hanya berfungsi sebagai media penghubung direktori UMKM dan kasir digital. Segala transaksi bayar di tempat (COD), kualitas produk, pengiriman, serta kesepakatan harga merupakan tanggung jawab pribadi antara Pembeli dan Mitra Usaha.
         </p>
       </div>
 
       <div class="legal-card">
-        <h4>Kebijakan Privasi Data</h4>
+        <h4>Pembayaran Langganan Mitra</h4>
         <p>
-          BelanjaYuk hanya mengumpulkan data profil usaha, titik lokasi GPS warung/jasa, serta nomor kontak yang didaftarkan secara sadar oleh mitra untuk ditampilkan pada direktori aplikasi. Data transaksi dan identitas pengguna dijaga kerahasiaannya serta tidak diperjualbelikan kepada pihak ketiga.
+          Pembayaran melalui QRIS maupun saluran pembayaran resmi di aplikasi BelanjaYuk digunakan khusus untuk aktivasi paket langganan fitur aplikasi dan kuota promosi mitra usaha, terpisah sepenuhnya dari dana transaksi jual-beli barang.
         </p>
       </div>
 
       <div class="legal-card">
-        <h4>Kebijakan Pengembalian Dana (Refund)</h4>
+        <h4>Kebijakan Pengembalian Dana</h4>
         <p>
-          Paket berlangganan yang telah aktif tidak dapat dibatalkan secara sepihak. Apabila terjadi kendala teknis sistem yang menyebabkan pembayaran terdebet ganda atau paket gagal aktif dalam 1x24 jam, mitra berhak mengajukan pengembalian dana penuh atau aktivasi manual melalui layanan bantuan WhatsApp resmi.
+          Paket berlangganan yang telah aktif tidak dapat dibatalkan secara sepihak. Apabila terjadi kendala teknis sistem yang menyebabkan pembayaran terpotong ganda atau paket gagal aktif dalam 1x24 jam, mitra berhak mengajukan pengembalian dana penuh atau aktivasi manual melalui WhatsApp resmi.
         </p>
       </div>
+    </div>
+
+    <!-- DOKUMEN LENGKAP SYARAT & KETENTUAN SERTA KEBIJAKAN PRIVASI -->
+    <div class="legal-docs">
+      <details class="doc-box" id="syarat-ketentuan">
+        <summary>Syarat & Ketentuan Penggunaan Aplikasi BelanjaYuk</summary>
+        <div class="doc-content">
+          <p><em>Tanggal Berlaku: 4 Desember 2026</em></p>
+          <p style="margin-top: 8px;">
+            Selamat datang di <strong>BelanjaYuk</strong> (<code>https://belanjayukumkm.my.id</code>). Dengan mendaftar, mengakses, atau menggunakan aplikasi seluler dan layanan web BelanjaYuk, Anda ("Pengguna", baik sebagai "Pembeli" maupun "Mitra Usaha/Penjual") menyatakan telah membaca, memahami, dan menyetujui seluruh isi Syarat dan Ketentuan ini.
+          </p>
+
+          <h4>1. Peran dan Batasan Tanggung Jawab Aplikasi</h4>
+          <ul>
+            <li><strong>Media Penghubung & Perangkat Lunak Kasir:</strong> BelanjaYuk beroperasi semata-mata sebagai direktori UMKM lokal, media penghubung pesanan antara Pembeli dan Mitra Usaha, serta penyedia fitur kasir mini digital bagi Mitra Usaha.</li>
+            <li><strong>Bukan Penjual maupun Jasa Pengiriman:</strong> BelanjaYuk tidak memproduksi, menyimpan, menjual, ataupun mengirimkan barang atau makanan yang tercantum di dalam aplikasi.</li>
+            <li><strong>Transaksi Langsung (COD / Ambil Sendiri):</strong> Seluruh transaksi jual beli, kesepakatan harga, kualitas produk, kehalalan dan keamanan makanan, proses pengantaran, serta pembayaran tunai di tempat (COD) atau transfer langsung terjadi secara pribadi antara Pembeli dan Mitra Usaha. BelanjaYuk tidak pernah menampung dana pembayaran belanja milik Pembeli maupun Mitra Usaha.</li>
+            <li><strong>Pembebasan Tuntutan:</strong> Pengguna membebaskan pengelola BelanjaYuk dari segala tuntutan hukum, ganti rugi, maupun kerugian yang timbul akibat kelalaian transaksi, pembatalan sepihak, pesanan fiktif, keterlambatan pengantaran, atau ketidaksesuaian barang antara Pembeli dan Mitra Usaha.</li>
+          </ul>
+
+          <h4>2. Kewajiban Pengguna (Pembeli)</h4>
+          <ul>
+            <li>Memberikan informasi identitas, nomor WhatsApp/telepon aktif, dan alamat atau titik lokasi pengiriman yang benar saat membuat pesanan.</li>
+            <li>Bertanggung jawab penuh untuk menerima dan membayar pesanan COD yang telah dikonfirmasi oleh Mitra Usaha.</li>
+            <li>Dilarang keras melakukan pesanan fiktif, spam, penipuan, atau tindakan yang merugikan Mitra Usaha.</li>
+          </ul>
+
+          <h4>3. Kewajiban Mitra Usaha (Penjual)</h4>
+          <ul>
+            <li>Menyajikan informasi produk, harga, deskripsi, dan jam operasional warung atau toko secara jujur serta mematuhi pedoman halal dan peraturan yang berlaku di Indonesia.</li>
+            <li>Wajib melakukan konfirmasi langsung kepada Pembeli (melalui WhatsApp atau telepon yang tersedia pada detail pesanan) sebelum memproses atau mengirimkan pesanan COD guna mencegah pesanan fiktif.</li>
+            <li>Bertanggung jawab penuh atas kebersihan, kualitas, dan pengiriman pesanan kepada Pembeli.</li>
+          </ul>
+
+          <h4>4. Paket Langganan Mitra & Pembayaran Layanan</h4>
+          <ul>
+            <li>BelanjaYuk menyediakan paket layanan dasar gratis (<strong>Mitra Gratis</strong>) serta paket berbayar (<strong>Paket Reguler</strong> dan <strong>Paket Rumah Makan Pro</strong>) untuk peningkatan kapasitas katalog produk, kuota iklan banner, mode menu tablet, dan fitur kasir digital.</li>
+            <li>Biaya langganan yang dibayarkan Mitra Usaha melalui metode pembayaran resmi merupakan biaya sewa fitur aplikasi dan layanan promosi, serta <strong>terpisah sepenuhnya</strong> dari transaksi jual beli barang antara Mitra Usaha dan Pembeli.</li>
+            <li>Pembayaran paket langganan yang telah terverifikasi lunas bersifat final dan tidak dapat dibatalkan, kecuali terjadi gangguan teknis sistem yang menyebabkan pembayaran terpotong ganda atau paket gagal aktif dalam 1x24 jam.</li>
+          </ul>
+
+          <h4>5. Pelaporan & Penonaktifan Akun</h4>
+          <ul>
+            <li>Pengguna dapat menggunakan fitur <strong>Laporkan Akun</strong> apabila menemukan indikasi penipuan, pesanan fiktif, atau pelanggaran ketentuan.</li>
+            <li>Pengelola BelanjaYuk berhak menonaktifkan sementara atau menghapus akun Pengguna maupun Mitra Usaha secara sepihak tanpa pemberitahuan sebelumnya apabila ditemukan bukti pelanggaran Syarat dan Ketentuan ini.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="doc-box" id="kebijakan-privasi">
+        <summary>Kebijakan Privasi & Perlindungan Data Pengguna BelanjaYuk</summary>
+        <div class="doc-content">
+          <p><em>Tanggal Berlaku: 4 Desember 2026</em></p>
+          <p style="margin-top: 8px;">
+            Kebijakan Privasi ini menjelaskan bagaimana <strong>BelanjaYuk</strong> ("Kami") mengumpulkan, menggunakan, menyimpan, dan melindungi data pribadi pengguna ("Anda") saat mengakses situs web <code>https://belanjayukumkm.my.id</code> dan aplikasi seluler BelanjaYuk, sesuai dengan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) serta regulasi penyelenggaraan sistem elektronik di Indonesia.
+          </p>
+
+          <h4>1. Data Pribadi yang Kami Kumpulkan</h4>
+          <p>Kami hanya mengumpulkan data yang relevan untuk menjalankan layanan aplikasi secara optimal:</p>
+          <ul>
+            <li><strong>Data Identitas & Akun:</strong> Nama lengkap, alamat email, nomor telepon/WhatsApp, dan kata sandi terenkripsi saat Anda mendaftar sebagai pembeli atau mitra UMKM.</li>
+            <li><strong>Data Profil Toko (Khusus Mitra UMKM):</strong> Nama usaha atau toko, foto produk, kategori usaha, dan alamat lokasi usaha.</li>
+            <li><strong>Data Lokasi & Pengiriman:</strong> Alamat pengiriman pesanan dan koordinat lokasi (hanya saat Anda mengaktifkan izin lokasi untuk mencari UMKM terdekat atau menentukan titik pengantaran COD).</li>
+            <li><strong>Data Transaksi:</strong> Rincian pesanan, riwayat transaksi kasir atau pembelian, metode pembayaran yang dipilih, riwayat tagihan paket langganan mitra, dan status pengiriman.</li>
+            <li><strong>Data Teknis & Izin Perangkat:</strong> Alamat jaringan, jenis perangkat, versi sistem operasi, catatan aktivitas sistem untuk keamanan dan perbaikan gangguan teknis, akses kamera/galeri untuk unggah foto menu atau profil, serta akses Bluetooth khusus untuk fitur cetak struk termal 58mm.</li>
+          </ul>
+
+          <h4>2. Tujuan Penggunaan Data Pribadi</h4>
+          <ul>
+            <li>Membuat, mengelola, dan memverifikasi akun pengguna maupun akun mitra UMKM.</li>
+            <li>Memproses pesanan produk, menghubungkan pembeli dengan penjual UMKM terdekat, serta memfasilitasi pengiriman dan konfirmasi pesanan.</li>
+            <li>Mengirimkan pemberitahuan terkait status pesanan, konfirmasi transaksi langganan mitra, atau pembaruan layanan.</li>
+            <li>Meningkatkan keandalan, keamanan sistem, serta mencegah tindakan penipuan atau penyalahgunaan aplikasi.</li>
+            <li>Memenuhi kewajiban hukum dan peraturan perundang-undangan yang berlaku di Republik Indonesia.</li>
+          </ul>
+
+          <h4>3. Penyimpanan dan Keamanan Data</h4>
+          <ul>
+            <li>Kami menerapkan langkah pengamanan teknis berupa enkripsi jalur komunikasi data, enkripsi kata sandi akun, pencadangan data berkala, serta pembatasan hak akses basis data untuk melindungi data pribadi Anda dari akses tidak sah atau kebocoran.</li>
+            <li>Sistem BelanjaYuk tidak menyimpan data kartu kredit maupun kredensial perbankan pengguna secara langsung.</li>
+            <li>Data pribadi disimpan selama akun Anda aktif atau selama diperlukan untuk memenuhi tujuan layanan serta ketentuan hukum yang berlaku.</li>
+          </ul>
+
+          <h4>4. Pembagian Data secara Terbatas</h4>
+          <p>Kami <strong>tidak pernah menjual atau menyewakan</strong> data pribadi Anda kepada pihak mana pun. Data hanya dibagikan secara terbatas untuk menyelesaikan layanan Anda:</p>
+          <ul>
+            <li><strong>Mitra Penjual UMKM:</strong> Menerima informasi nama, nomor kontak/WhatsApp, dan alamat pengiriman pembeli guna memproses, mengonfirmasi, serta mengantarkan pesanan.</li>
+            <li><strong>Penyedia Layanan Pembayaran Resmi:</strong> Data tagihan langganan mitra yang diperlukan diproses secara terenkripsi melalui penyedia gerbang pembayaran resmi berizin Bank Indonesia untuk memverifikasi pembayaran paket langganan aplikasi.</li>
+            <li><strong>Aparat Penegak Hukum:</strong> Apabila diwajibkan berdasarkan perintah pengadilan atau ketentuan peraturan perundang-undangan yang sah di Indonesia.</li>
+          </ul>
+
+          <h4>5. Hak Pemilik Data Pribadi</h4>
+          <p>Sesuai Undang-Undang Pelindungan Data Pribadi (UU No. 27 Tahun 2022), Anda berhak untuk:</p>
+          <ul>
+            <li>Mengakses, memperbarui, atau memperbaiki ketidakakuratan data pribadi Anda melalui pengaturan profil di dalam aplikasi.</li>
+            <li>Menarik persetujuan pemrosesan data atau mengajukan permohonan penghapusan akun beserta data pribadi Anda.</li>
+          </ul>
+
+          <h4>6. Kontak Layanan & Permohonan Penghapusan Data</h4>
+          <p>Untuk pertanyaan terkait Kebijakan Privasi ini atau permohonan penghapusan data pribadi, silakan hubungi pengelola BelanjaYuk melalui:</p>
+          <ul>
+            <li><strong>Email:</strong> julianataofik@gmail.com</li>
+            <li><strong>WhatsApp Layanan:</strong> +62 852-2299-1950</li>
+            <li><strong>Alamat Operasional:</strong> Dusun Sukaluyu RT 03 RW 03, Desa Cilengkrang, Kecamatan Wado, Kabupaten Sumedang, Jawa Barat 45373, Indonesia</li>
+          </ul>
+        </div>
+      </details>
     </div>
   </section>
 
   <footer>
+    <div class="footer-links">
+      <a href="#syarat-ketentuan" onclick="document.getElementById('syarat-ketentuan').open = true;">Syarat &amp; Ketentuan</a> •
+      <a href="#kebijakan-privasi" onclick="document.getElementById('kebijakan-privasi').open = true;">Kebijakan Privasi</a> •
+      <a href="#paket-mitra">Paket Mitra</a>
+    </div>
     <p style="font-weight: 700; color: #fff; font-size: 1rem; margin-bottom: 6px;">BelanjaYuk — Mitra Digital UMKM Lokal</p>
-    <p>Alamat Operasional: Dusun Sukaluyu Rt 03 Rw 03 Desa Cilengkrang Kecamatan Wado, Kabupaten Sumedang, Jawa Barat 45373, Indonesia</p>
+    <p>Alamat Operasional: Dusun Sukaluyu RT 03 RW 03 Desa Cilengkrang Kecamatan Wado, Kabupaten Sumedang, Jawa Barat 45373, Indonesia</p>
     <p style="margin-top: 6px;">
-      Layanan Bantuan & Verifikasi Mitra: <a href="https://wa.me/6285222991950" target="_blank" rel="noopener noreferrer">+62 852-2299-1950 (WhatsApp)</a> | 
-      Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=julianataofik@gmail.com" target="_blank" rel="noopener noreferrer">julianataofik@gmail.com</a>
+      Layanan Bantuan &amp; Verifikasi Mitra: <a href="https://wa.me/6285222991950" target="_blank" rel="noopener noreferrer">+62 852-2299-1950 (WhatsApp)</a> | 
+      Email: <a href="mailto:julianataofik@gmail.com">julianataofik@gmail.com</a>
     </p>
     <p style="margin-top: 14px; font-size: 0.8rem; color: #9CA3AF;">
       &copy; 2026 BelanjaYuk. Seluruh hak cipta dilindungi.
